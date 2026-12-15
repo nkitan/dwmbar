@@ -6,8 +6,10 @@ status line with `xsetroot -name`.
 
 ## Features
 
-- Modular status segments in `modules/`: battery, clock, cpu, kernel,
-  memory, network, temp, update, upt (uptime), volume and volume_simple.
+- Modular status segments in `modules/`: battery, clock, cpu, memory,
+  network, temp, update, upt (uptime) and volume are wired into the default
+  status line; `kernel` and `volume_simple` are also provided but not used
+  by `scripts/dwmbar.sh` as shipped (add them to the loop to show them).
 - Refreshes the bar every 5 seconds; the update count is refreshed only
   every 2 hours (see below) to avoid running `checkupdates` constantly.
 - Finds its modules relative to its own location, so the clone can live
@@ -51,21 +53,25 @@ modules/
 ├── battery          # /sys/class/power_supply battery status + capacity
 ├── clock            # Current date/time
 ├── cpu              # CPU usage
-├── kernel           # Kernel version
+├── kernel           # Kernel version (not wired into dwmbar.sh by default)
 ├── memory           # Memory usage
-├── network          # Network status
+├── network          # Reachability probe (pings 1.1.1.1 by default)
 ├── temp             # Temperature
 ├── update           # Pending update count (cached in ~/cache/dwmupdates.txt)
 ├── upt              # Uptime
 ├── volume           # Volume
-└── volume_simple    # Simpler volume readout
+└── volume_simple    # Simpler volume readout (not wired in by default)
 ```
 
 ## Development
 
 ```bash
-bash -n scripts/dwmbar.sh modules/*
+for f in scripts/dwmbar.sh modules/*; do bash -n "$f" || exit 1; done
+./modules/clock ./modules/upt ./modules/kernel   # smoke-test a few modules
 ```
+
+(Note: `bash -n` with several files only checks the first one, hence the
+loop.)
 
 ## License
 

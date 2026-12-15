@@ -1,20 +1,27 @@
 #!/bin/bash
-set -ex
 
 OS=$(uname -s | tr A-Z a-z)
+updt=0
 
 case $OS in
   linux)
+    # shellcheck disable=SC1091
     source /etc/os-release
     case $ID in
-      debian|ubuntu|mint
-        updt="$(apt list --upgradable | wc -l)"
+      debian|ubuntu|mint)
+        # First line of `apt list` output is a "Listing... Done" header.
+        updt="$(apt list --upgradable 2>/dev/null | tail -n +2 | wc -l)"
         ;;
-      
-      fedora|rhel|centos
-        updt="$(dnf check-update | wc -l)"
+      fedora|rhel|centos)
+        # dnf check-update exits 100 when updates are available: not an error.
+        updt="$(dnf check-update 2>/dev/null | wc -l)" || true
         ;;
-      arch
-        updt="$(pacman -Qu | wc -l)"
+      arch)
+        # pacman -Qu exits 1 when there are no updates to list.
+        updt="$(pacman -Qu 2>/dev/null | wc -l)" || true
+        ;;
+    esac
+    ;;
+esac
 
 printf "%s " "$updt"
