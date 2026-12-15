@@ -11,7 +11,7 @@ change directory into dwmbar/
 
 set the script as an executable
 
-> chmod +x dwmbar.sh
+> chmod +x scripts/dwmbar.sh
 
 
 dwmbar is now ready, include it in your xinitrc to enable dwmbar at startup.
@@ -27,7 +27,7 @@ change directory into dwmbar/
 
 set the script as an executable for owner
 
-> chmod +x dwmbar.sh
+> chmod +x scripts/dwmbar.sh
 
 
 dwmbar is now ready, include it in your xinitrc to enable dwmbar at startup.
