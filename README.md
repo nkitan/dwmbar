@@ -37,3 +37,7 @@ this is done to prevent the check-update functionality to be run every 5 seconds
 which would be very resource intensive.
 Go through the module to change the text files
 location.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
