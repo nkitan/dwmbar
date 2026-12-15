@@ -1,24 +1,32 @@
+#!/usr/bin/env bash
+
+# Resolve the modules/ directory relative to this script so dwmbar works
+# from any clone location (scripts/ sits next to modules/).
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+MODULE_DIR="$SCRIPT_DIR/../modules"
+
+mkdir -p ~/cache
+
 while true; do
-	echo $(/usr/src/dwmbar/modules/update) > ~/cache/dwmupdates.txt
+	echo "$("$MODULE_DIR/update")" > ~/cache/dwmupdates.txt
 
 	sleep 7200s
 done &
 
 
 while true; do
-    UPT="  $(/usr/src/dwmbar/modules/upt)"
-	VOL="$(/usr/src/dwmbar/modules/volume)"
-	NET="$(/usr/src/dwmbar/modules/network)"
-    CPU=$(/usr/src/dwmbar/modules/cpu)
-	MEM="  $(/usr/src/dwmbar/modules/memory)"
-	TEMP="  $(/usr/src/dwmbar/modules/temp)"
+    UPT="  $("$MODULE_DIR/upt")"
+	VOL="$("$MODULE_DIR/volume")"
+	NET="$("$MODULE_DIR/network")"
+    CPU=$("$MODULE_DIR/cpu")
+	MEM="  $("$MODULE_DIR/memory")"
+	TEMP="  $("$MODULE_DIR/temp")"
 	UPDATES="  $(< ~/cache/dwmupdates.txt)"
-	TIME="  $(/usr/src/dwmbar/modules/clock)"
-    BATT=$(/usr/src/dwmbar/modules/battery)
+	TIME="  $("$MODULE_DIR/clock")"
+    BATT=$("$MODULE_DIR/battery")
 
-    
 	xsetroot -name "| $CPU | $MEM | $TEMP | $UPT | $UPDATES | $NET | $VOL | $BATT | $TIME"
 
 	sleep 5s
-	
+
 done &
